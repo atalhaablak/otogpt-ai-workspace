@@ -30,6 +30,8 @@ No product repos yet? Planning, spec and contract work (T0–T2) still works. Se
 | 8. Guardrails | [`docs/ai/guardrails.md`](docs/ai/guardrails.md) · [`.claude/settings.json`](.claude/settings.json) · [`.claude/hooks/`](.claude/hooks/) · [`.gitleaks.toml`](.gitleaks.toml) · [`lefthook.yml`](lefthook.yml) · [`.github/workflows/guardrails.yml`](.github/workflows/guardrails.yml) · [`scripts/validate.sh`](scripts/validate.sh) · [`.github/pull_request_template.md`](.github/pull_request_template.md) · [`.github/CODEOWNERS`](.github/CODEOWNERS) |
 | 9. First thing I would fix | [`docs/first-fix.md`](docs/first-fix.md) |
 | Decision log | [`docs/decisions.md`](docs/decisions.md) |
+| Extra: own feature spec | [`docs/features/fleet-entitlement-request/spec.md`](docs/features/fleet-entitlement-request/spec.md): removes the B2B Lastik/Bakım dead end |
+| Extra: automation idea | [`docs/extras/automation-idea.md`](docs/extras/automation-idea.md): n8n weekly fleet manager digest |
 
 ## Workflow
 
@@ -64,7 +66,6 @@ All decisions with alternatives: [`docs/decisions.md`](docs/decisions.md).
 ## Not done
 
 - No screen recording.
-- Extras not done (own feature spec, automation idea).
 - Product repo URLs, SonarQube Cloud config and real MCP connections are **not verified**. MCP URLs/options must be
   checked against official docs ([`tools.md`](docs/ai/tools.md)).
 - GitHub branch protection on `main` (required reviews + `guardrails` checks) is not enabled yet.
