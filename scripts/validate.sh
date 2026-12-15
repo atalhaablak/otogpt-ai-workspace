@@ -64,6 +64,7 @@ REQUIRED_FILES=(
   .vscode/mcp.json
   docs/ai/tools.md
   docs/ai/guardrails.md
+  docs/decisions.md
   # --- add files from later steps below this line ---
 )
 # ---------------------------------------------------------------------------
