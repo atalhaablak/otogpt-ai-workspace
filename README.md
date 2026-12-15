@@ -4,6 +4,8 @@ The AI development workspace for OtoGPT: handbook, specs, tasks, agents, skills,
 Product code is not in this repo. It is cloned into the git-ignored `repos/` folder, and any AI tool can start
 building **maintenance reminders** from here.
 
+**Walkthrough video (~6 min, longer than the suggested 3):** https://www.loom.com/share/b5f9462742884a3891fe1172cf548261
+
 ## Start in 5 minutes
 
 | # | Step | Command / action |
@@ -65,7 +67,6 @@ All decisions with alternatives: [`docs/decisions.md`](docs/decisions.md).
 
 ## Not done
 
-- No screen recording.
 - Product repo URLs, SonarQube Cloud config and real MCP connections are **not verified**. MCP URLs/options must be
   checked against official docs ([`tools.md`](docs/ai/tools.md)).
 - GitHub branch protection on `main` (required reviews + `guardrails` checks) is not enabled yet.
