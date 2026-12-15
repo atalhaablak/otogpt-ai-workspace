@@ -36,6 +36,9 @@ REQUIRED_FILES=(
   .cursor/rules/otogpt.mdc
   .github/copilot-instructions.md
   docs/architecture/layers.md
+  # Step 3: app map + first fix
+  docs/app-map.md
+  docs/first-fix.md
   # --- add files from later steps below this line ---
 )
 # ---------------------------------------------------------------------------
