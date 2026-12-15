@@ -41,6 +41,8 @@ REQUIRED_FILES=(
   docs/first-fix.md
   # Step 4: feature spec
   docs/features/maintenance-reminders/spec.md
+  # Step 5: task breakdown
+  docs/features/maintenance-reminders/tasks.md
   # --- add files from later steps below this line ---
 )
 # ---------------------------------------------------------------------------
