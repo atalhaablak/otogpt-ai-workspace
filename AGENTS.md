@@ -78,9 +78,9 @@ UI is Turkish, code is English. Code names are **proposed**. ASSUMPTION: match t
 | Kurumsal üyelik | `CorporateMembership` | A user's link to a company fleet |
 | Bireysel / Kurumsal | `Individual` / `Corporate` | B2C / B2B account type |
 | Filo | `Fleet` | A company's set of vehicles and drivers |
-| UTTS | `Utts` | National vehicle identification system for fuel purchases. ASSUMPTION: role in the app |
+| UTTS | `Utts` | Ulusal Taşıt Tanıma Sistemi: national vehicle ID tag for fuel. The app lists nearby installation points |
 | Fırsatlar | `Deals` | Campaigns and offers |
-| QR kod | `QrCode` | ASSUMPTION: used to verify a service at a station |
+| QR kod | `QrCode` | A QR code the user generates in the app to receive a service at a station |
 
 ## 5. How work flows
 
