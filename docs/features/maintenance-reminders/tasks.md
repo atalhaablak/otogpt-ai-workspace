@@ -25,7 +25,7 @@ when a human asks it to.
 |---|---|
 | **G1** | Spec scope, priorities and acceptance criteria |
 | **G2** | API contract + DB schema (T2), and the migration SQL before it is applied (T4) |
-| **G3** | Extra review of the code that sends pushes to real devices (T7) |
+| **G3** | Every PR: human review + merge (extra scrutiny for T7 push sending, T4 migration, T5 ownership) |
 | **G4** | Staging E2E result and each rollout step (internal → 5% → 50% → 100%) |
 
 ## Overview
@@ -38,19 +38,19 @@ approved contract. Mobile uses a mocked API until T5 is deployed to dev.
 | T0 | Approve spec | - | - | human | **G1** | all | todo |
 | T1 | Read-only codebase discovery → `codebase-notes.md` | all | T0 | planner | - | - | todo |
 | T2 | API contract + DB schema + route names → `contract.md` | api, mobile | T1 | planner | **G2** | all | todo |
-| T3 | Domain + pure due-date calculator (tests first) | api | T2 | implementer | - | AC1, AC2, AC4, AC5 | todo |
-| T4 | EF Core config + migration (dev DB only, SQL attached) | api | T3 | implementer | **G2** (migration) | AC8 | todo |
-| T5 | CQRS commands/queries + endpoints + ownership + flag | api | T4 | implementer | - | AC1, AC3, AC9, AC11, AC12 | todo |
-| T6 | Scheduler: window, bundling, idempotent log, insurance no double push | api | T5 | implementer | - | AC3–AC8, AC12 | todo |
-| T7 | FCM sender for reminder pushes | api | T6 | implementer | **G3** | AC7, AC10, AC13 | todo |
-| T8 | Flutter data layer (API client, DTOs, repository, providers) | mobile | T2 | implementer | - | AC1, AC9 | todo |
-| T9 | Flutter UI: setup, list, detail, actions, Kilometre reuse, settings row | mobile | T8 | implementer | - | AC1, AC2, AC3, AC9, AC12, AC13 | todo |
-| T10 | Push tap handling + go_router deep links to detail and service flows | mobile | T9 | implementer | - | AC9, AC10 | todo |
-| T11 | Analytics events + Sentry (IDs only) | api, mobile | T7, T10 | implementer | - | metrics (spec §5) | todo |
-| T12 | Staging E2E + rollout | all | T11 | human + reviewer | **G4** | all, AC12 | todo |
-| T13 | Admin read-only view (V1.1, later) | admin | T12 | implementer | - | - | later |
+| T3 | Domain + pure due-date calculator (tests first) | api | T2 | test-writer → dotnet-implementer | - | AC1, AC2, AC4, AC5 | todo |
+| T4 | EF Core config + migration (dev DB only, SQL attached) | api | T3 | test-writer → dotnet-implementer | **G2** (migration) | AC8 | todo |
+| T5 | CQRS commands/queries + endpoints + ownership + flag | api | T4 | test-writer → dotnet-implementer | - | AC1, AC3, AC9, AC11, AC12 | todo |
+| T6 | Scheduler: window, bundling, idempotent log, insurance no double push | api | T5 | test-writer → dotnet-implementer | - | AC3–AC8, AC12 | todo |
+| T7 | FCM sender for reminder pushes | api | T6 | test-writer → dotnet-implementer | **G3** + extra scrutiny | AC7, AC10, AC13 | todo |
+| T8 | Flutter data layer (API client, DTOs, repository, providers) | mobile | T2 | test-writer → flutter-implementer | - | AC1, AC9 | todo |
+| T9 | Flutter UI: setup, list, detail, actions, Kilometre reuse, settings row | mobile | T8 | test-writer → flutter-implementer | - | AC1, AC2, AC3, AC9, AC12, AC13 | todo |
+| T10 | Push tap handling + go_router deep links to detail and service flows | mobile | T9 | test-writer → flutter-implementer | - | AC9, AC10 | todo |
+| T11 | Analytics events + Sentry (IDs only) | api, mobile | T7, T10 | dotnet- + flutter-implementer | - | metrics (spec §5) | todo |
+| T12 | Staging E2E + rollout | all | T11 | human + code-reviewer | **G4** | all, AC12 | todo |
+| T13 | Admin read-only view (V1.1, later) | admin | T12 | admin implementer (to define) | - | - | todo |
 
-Every implementation PR goes through the **reviewer** agent (spec + guardrails check) before a human merges.
+Every PR goes through `code-reviewer` (APPROVE) and `security-guard` (PASS), then **G3**: a human reviews and merges. Flow: [`orchestration.md`](../../ai/orchestration.md).
 
 ### AC coverage
 
@@ -121,12 +121,12 @@ Every implementation PR goes through the **reviewer** agent (spec + guardrails c
 - **Done when:** tests use a fake `IClock` for the window, bundling, re-run without duplicates, parallel run and
   flag off. Job metrics are logged without personal data
 
-### T7: FCM sender (G3)
+### T7: FCM sender (G3 + extra scrutiny)
 - **Inputs:** T6 output, Q4 answer (existing push sender)
 - **Outputs:** reuses or extends the existing sender. TR/EN push copy. Payload holds **IDs only**. Invalid tokens are
   handled
 - **Done when:** tests are green, the payload is verified to contain no personal data, and there has been an extra
-  human review (G3). Tested only on dev/test devices
+  human review (G3 extra scrutiny). Tested only on dev/test devices
 
 ### T8: Flutter data layer
 - **Inputs:** `contract.md` (mock the API until T5 is on dev)
