@@ -1,0 +1,7 @@
+# Default owner for everything
+* @atalhaablak
+
+# AI instructions, agent config and guardrails need explicit owner review
+/AGENTS.md @atalhaablak
+/.claude/ @atalhaablak
+/docs/ai/ @atalhaablak
