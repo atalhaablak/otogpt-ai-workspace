@@ -58,6 +58,12 @@ REQUIRED_FILES=(
   .claude/skills/pr-create/SKILL.md
   prompts/implement-task.md
   prompts/write-spec.md
+  # Step 7: tools + guardrails
+  .mcp.json
+  .cursor/mcp.json
+  .vscode/mcp.json
+  docs/ai/tools.md
+  docs/ai/guardrails.md
   # --- add files from later steps below this line ---
 )
 # ---------------------------------------------------------------------------
