@@ -65,6 +65,12 @@ REQUIRED_FILES=(
   docs/ai/tools.md
   docs/ai/guardrails.md
   docs/decisions.md
+  # Step 8: usability + CI
+  README.md
+  scripts/bootstrap.sh
+  .github/workflows/guardrails.yml
+  .github/pull_request_template.md
+  .github/CODEOWNERS
   # --- add files from later steps below this line ---
 )
 # ---------------------------------------------------------------------------
