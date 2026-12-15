@@ -39,6 +39,8 @@ REQUIRED_FILES=(
   # Step 3: app map + first fix
   docs/app-map.md
   docs/first-fix.md
+  # Step 4: feature spec
+  docs/features/maintenance-reminders/spec.md
   # --- add files from later steps below this line ---
 )
 # ---------------------------------------------------------------------------
