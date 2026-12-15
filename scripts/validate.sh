@@ -43,6 +43,21 @@ REQUIRED_FILES=(
   docs/features/maintenance-reminders/spec.md
   # Step 5: task breakdown
   docs/features/maintenance-reminders/tasks.md
+  # Step 6: orchestration
+  docs/ai/orchestration.md
+  .claude/agents/planner.md
+  .claude/agents/test-writer.md
+  .claude/agents/dotnet-implementer.md
+  .claude/agents/flutter-implementer.md
+  .claude/agents/code-reviewer.md
+  .claude/agents/security-guard.md
+  .claude/skills/start-task/SKILL.md
+  .claude/skills/dotnet-slice/SKILL.md
+  .claude/skills/flutter-feature/SKILL.md
+  .claude/skills/db-migration/SKILL.md
+  .claude/skills/pr-create/SKILL.md
+  prompts/implement-task.md
+  prompts/write-spec.md
   # --- add files from later steps below this line ---
 )
 # ---------------------------------------------------------------------------
