@@ -67,6 +67,7 @@ All decisions with alternatives: [`docs/decisions.md`](docs/decisions.md).
 - Extras not done (own feature spec, automation idea).
 - Product repo URLs, SonarQube Cloud config and real MCP connections are **not verified**. MCP URLs/options must be
   checked against official docs ([`tools.md`](docs/ai/tools.md)).
+- GitHub branch protection on `main` (required reviews + `guardrails` checks) is not enabled yet.
 
 ## How this repo was built
 

@@ -85,12 +85,12 @@ UI is Turkish, code is English. Code names are **proposed**. ASSUMPTION: match t
 ## 5. How work flows
 
 ```
-spec → tasks → one task per branch/PR → tests first → implement → reviewer → security check → human merge
+spec ─G1─> contract ─G2─> one task per branch/PR: test-writer → implementer → code-reviewer → security-guard ─G3─> human merge ─G4─> rollout
 ```
 
 - Specs live in `docs/features/<feature>/spec.md` and tasks in `tasks.md` next to them.
 - One task = one branch = one PR. Write or update tests before the implementation.
-- An AI reviewer checks the diff against the spec and these rules. A **human** approves and merges.
+- `code-reviewer` (APPROVE) and `security-guard` (PASS) check every diff. A **human** approves and merges (G3).
 - Roles, handoffs and approval gates: [`docs/ai/orchestration.md`](docs/ai/orchestration.md).
 
 ## 6. Commands
@@ -132,7 +132,7 @@ Full rules: [`docs/ai/guardrails.md`](docs/ai/guardrails.md).
 - [ ] Architecture rules hold (data via the API, ownership enforced, UTC times, TR + EN strings)
 - [ ] No secrets or personal data. `./scripts/validate.sh` and gitleaks pass
 - [ ] Docs updated (spec, tasks status, ASSUMPTIONs resolved or still marked)
-- [ ] AI reviewer passed and a human approved
+- [ ] `code-reviewer`: APPROVE, `security-guard`: PASS, and a human approved (G3)
 
 ## 9. When unsure
 

@@ -70,8 +70,8 @@ Agents pass work through **files**, not chat memory, so any tool can pick it up.
 |---|---|
 | Product owner → planner | `docs/features/<f>/spec.md` |
 | planner → implementers | `codebase-notes.md`, `contract.md`, `tasks.md` |
-| test-writer → implementer | Failing tests on the task branch |
-| implementer → reviewers | Branch diff + self-check output |
+| test-writer → dotnet-/flutter-implementer | Failing tests on the task branch |
+| implementer → code-reviewer, security-guard | Branch diff + self-check output |
 | reviewers → human | Verdict (APPROVE / CHANGES REQUESTED, PASS / FAIL) in the PR description |
 | Everyone | Open questions → `spec.md` §Open questions |
 

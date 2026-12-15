@@ -71,4 +71,4 @@ change their data.
 | Limit | Why we accept it |
 |---|---|
 | The secrets hook blocks **any** Bash command that mentions an env file name other than `.env.example`, even in plain text (e.g. a commit message). False positive | Kept **strict on purpose**: a false positive costs a rephrase, a false negative leaks a secret. Use "env file" in text, and use the Edit tool for files that mention it |
-| Bash `deny` rules match on **prefix**, so variants like `git push -u origin main --force` are not caught by the deny list | They are still stopped by the **`ask` rule on every `git push`** (a human confirms), and GitHub branch protection on `main` is the final layer |
+| Bash `deny` rules match on **prefix**, so variants like `git push -u origin main --force` are not caught by the deny list | They are still stopped by the **`ask` rule on every `git push`** (a human confirms), and GitHub branch protection on `main` should be the final layer (not yet enabled, see README "Not done") |
