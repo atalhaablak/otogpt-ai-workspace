@@ -1,0 +1,33 @@
+# Gitleaks config: default rules + OtoGPT-specific rules.
+# Used by lefthook (pre-commit / pre-push), scripts/validate.sh and CI.
+
+title = "otogpt-ai-workspace"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "openrouter-api-key"
+description = "OpenRouter API key"
+regex = '''sk-or-v1-[A-Za-z0-9]{32,}'''
+keywords = ["sk-or-v1-"]
+
+[[rules]]
+id = "supabase-service-role-jwt"
+description = "Supabase service-role JWT (payload contains \"service_role\")"
+# "service_role" base64url-encoded at the three possible byte offsets.
+regex = '''eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]*(c2VydmljZV9yb2xl|NlcnZpY2Vfcm9sZ|zZXJ2aWNlX3JvbG)[A-Za-z0-9_-]*\.[A-Za-z0-9_-]{10,}'''
+keywords = ["c2vydmljzv9yb2xl", "nlcnzpy2vfcm9sz", "zzxj2awnlx3jvbg"]
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Supabase secret API key (new key format)"
+regex = '''sb_secret_[A-Za-z0-9_-]{20,}'''
+keywords = ["sb_secret_"]
+
+[[allowlists]]
+description = "Placeholder env file and the secret-detection hook (contains patterns, not secrets)"
+paths = [
+  '''(^|/)\.env\.example$''',
+  '''(^|/)\.claude/hooks/block-secrets\.sh$''',
+]

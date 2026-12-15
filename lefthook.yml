@@ -1,0 +1,13 @@
+# Git hooks. Install once: `lefthook install`
+pre-commit:
+  piped: true # stop at the first failure
+  commands:
+    1_gitleaks:
+      run: gitleaks git --pre-commit --staged --redact --no-banner
+    2_validate:
+      run: ./scripts/validate.sh
+
+pre-push:
+  commands:
+    gitleaks:
+      run: gitleaks git --redact --no-banner
