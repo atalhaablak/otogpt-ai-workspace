@@ -1,0 +1,14 @@
+---
+description: OtoGPT workspace rules. Source of truth is AGENTS.md
+globs:
+alwaysApply: true
+---
+
+Follow the project handbook. Do not duplicate or override it here.
+
+- @AGENTS.md: product context, architecture rules, glossary, workflow, definition of done
+- @docs/architecture/layers.md: conventions per layer (.NET, Flutter, React, Supabase)
+- @docs/ai/guardrails.md: secrets, live data, tests, code review
+
+Key rules: all business data goes through the .NET API. Mobile/admin never query Supabase directly.
+No secrets or real personal data in any file. Mark anything unverified as ASSUMPTION.

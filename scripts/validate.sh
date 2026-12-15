@@ -30,6 +30,12 @@ REQUIRED_FILES=(
   .claude/hooks/block-secrets.sh
   .claude/hooks/guard-architecture.sh
   scripts/validate.sh
+  # Step 2: handbook
+  AGENTS.md
+  CLAUDE.md
+  .cursor/rules/otogpt.mdc
+  .github/copilot-instructions.md
+  docs/architecture/layers.md
   # --- add files from later steps below this line ---
 )
 # ---------------------------------------------------------------------------
